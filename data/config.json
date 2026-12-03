@@ -1,0 +1,15 @@
+{
+  "_comentario": "VULNERABLE: archivo de configuración expuesto públicamente. Valores FALSOS para demo.",
+  "environment": "production",
+  "database": {
+    "host": "db.demobank-ficticio.example",
+    "port": 3306,
+    "user": "root",
+    "password": "R00tP@ssw0rd2024"
+  },
+  "smtp": {
+    "user": "notificaciones@demobank-ficticio.example",
+    "password": "CorreoDemo#2024"
+  },
+  "debug": true
+}

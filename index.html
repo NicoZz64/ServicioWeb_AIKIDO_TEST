@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemoBank Vulnerable - INFORC (solo demostración)</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- VULNERABLE: librerías JavaScript desactualizadas con CVE conocidos -->
+  <script src="https://code.jquery.com/jquery-1.8.3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.4/lodash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.5.0/angular.min.js"></script>
+</head>
+<body>
+  <div class="aviso">
+    ⚠️ Aplicación <strong>intencionalmente vulnerable</strong> creada para demostrar AIKIDO. No ingrese datos reales.
+  </div>
+
+  <header>
+    <h1>🏦 DemoBank</h1>
+    <p>Banco ficticio de demostración — INFORC ECUADOR</p>
+  </header>
+
+  <main>
+    <!-- 1. Login con credenciales validadas en el navegador -->
+    <section class="card">
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm" action="http://demobank-ficticio.example/login" method="GET">
+        <input type="text" id="usuario" name="usuario" placeholder="Usuario" autocomplete="on">
+        <input type="text" id="clave" name="clave" placeholder="Contraseña">
+        <button type="submit">Ingresar</button>
+      </form>
+      <p id="loginMsg"></p>
+    </section>
+
+    <!-- 2. Buscador con XSS basado en DOM -->
+    <section class="card">
+      <h2>Buscar transacciones</h2>
+      <input type="text" id="busqueda" placeholder="Escriba un término...">
+      <button id="btnBuscar">Buscar</button>
+      <div id="resultado"></div>
+    </section>
+
+    <!-- 3. Calculadora que usa eval() -->
+    <section class="card">
+      <h2>Calculadora de intereses</h2>
+      <input type="text" id="formula" placeholder="Ej: 1000 * 0.05">
+      <button id="btnCalcular">Calcular</button>
+      <p id="calcResultado"></p>
+    </section>
+
+    <!-- 4. Comentarios guardados y mostrados sin sanitizar -->
+    <section class="card">
+      <h2>Comentarios de clientes</h2>
+      <textarea id="comentario" placeholder="Deje su comentario"></textarea>
+      <button id="btnComentar">Publicar</button>
+      <div id="listaComentarios"></div>
+    </section>
+
+    <!-- 5. Redirección abierta -->
+    <section class="card">
+      <h2>Enlaces externos</h2>
+      <p>Use <code>?next=https://sitio.com</code> en la URL para ser redirigido.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Configuración pública: <a href="data/config.json">config.json</a> · <a href="data/backup_usuarios.sql">backup</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

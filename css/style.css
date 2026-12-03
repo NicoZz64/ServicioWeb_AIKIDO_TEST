@@ -1,0 +1,11 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f2f4f7; color: #222; }
+.aviso { background: #ffe08a; padding: 10px; text-align: center; font-size: 14px; }
+header { background: #0b2545; color: #fff; padding: 24px; text-align: center; }
+header h1 { margin: 0; }
+main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 8px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+input, textarea { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+button { background: #13315c; color: #fff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+button:hover { background: #1d4e89; }
+footer { text-align: center; font-size: 13px; color: #666; padding: 20px; }
+.comentario { border-top: 1px solid #eee; padding: 6px 0; }
