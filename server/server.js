@@ -6,7 +6,7 @@
 
 const express = require("express");
 const mysql = require("mysql");
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const jwt = require("jsonwebtoken");
@@ -21,7 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 const db = mysql.createConnection({
   host: "db.demobank-ficticio.example",
   user: "root",
-  password: "R00tP@ssw0rd2024",
+  password: "****2024",
   database: "demobank"
 });
 
@@ -54,8 +54,22 @@ app.post("/api/login", (req, res) => {
 // ---------- Inyección de comandos ----------
 app.get("/api/ping", (req, res) => {
   const host = req.query.host;
-  exec("ping -c 2 " + host, (err, stdout) => {
-    res.send("<pre>" + stdout + "</pre>");
+  // Solo se aceptan nombres de host / direcciones IP (IPv4/IPv6); no puede iniciar con "-"
+  // para evitar la inyección de opciones en el binario ping.
+  if (
+    typeof host !== "string" ||
+    host.length > 255 ||
+    !/^[A-Za-z0-9:][A-Za-z0-9.:-]*$/.test(host)
+  ) {
+    return res.status(400).send("Parámetro 'host' inválido");
+  }
+  // execFile no invoca una shell: el valor se pasa como argumento literal.
+  execFile("ping", ["-c", "2", host], (err, stdout) => {
+    const salida = String(stdout || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    res.send("<pre>" + salida + "</pre>");
   });
 });
 
